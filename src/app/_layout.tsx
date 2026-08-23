@@ -1,8 +1,14 @@
 import "../../global.css";
 
-import { Stack } from "expo-router";
 import { SettingsProvider } from "@/features/settings/SettingsContext";
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
 
 export default function RootLayout() {
-  return <SettingsProvider><Stack /></SettingsProvider>;
+  return (
+    <SettingsProvider>
+      <StatusBar style="auto" />
+      <Stack screenOptions={{ headerShown: false }} />
+    </SettingsProvider>
+  );
 }
